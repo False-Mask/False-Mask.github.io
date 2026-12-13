@@ -239,7 +239,7 @@ const btf = {
         }
       })
 
-      if (!window.fancyboxRun) {
+      if (!window.fancyboxRun && typeof window.Fancybox?.bind === 'function') {
         Fancybox.bind('[data-fancybox]', {
           Hash: false,
           Thumbs: {

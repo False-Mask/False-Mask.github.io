@@ -1,0 +1,114 @@
+:root {
+  --paper: #faf9f5;
+  --ink: #203637;
+  --muted: #627270;
+  --rule: #dedfd8;
+  --accent: #28736b;
+  --measure: min(1080px, 90vw);
+}
+[data-theme="dark"] {
+  --paper: #152121;
+  --ink: #ecede5;
+  --muted: #a4bab6;
+  --rule: #334746;
+  --accent: #87d1bf;
+  --card-bg: #1c2b2b;
+}
+body {
+  background: var(--paper);
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --theme-color: var(--accent);
+  --btn-bg: #34746f;
+  --btn-hover-color: #235451;
+  --card-box-shadow: none;
+  --card-hover-box-shadow: none;
+}
+#page-header.not-top-img { height: 80px; background: var(--paper); }
+#page-header.not-top-img #nav {
+  height: 80px;
+  padding: 0 calc((100% - var(--measure)) / 2);
+  background: var(--paper);
+  box-shadow: none;
+  opacity: 1;
+}
+#page-header #nav :is(.site-name,.site-page,#toggle-menu i) {
+  color: var(--ink);
+  text-shadow: none;
+}
+#nav #blog-info .site-icon { height: 34px; margin-right: 10px; }
+#nav #blog-info .site-name { font-size: 19px; letter-spacing: .08em; }
+#nav #menus .menus_items .menus_item { padding: 0 0 0 30px; }
+#nav #menus .menus_item .site-page { font-size: 15px; }
+#page-header #nav .site-page:hover, #journal a:hover { color: var(--accent); }
+#content-inner:has(#journal) { width: var(--measure); max-width: none; padding: 10px 0 64px; }
+#content-inner.layout > #journal { background: transparent; padding: 0; box-shadow: none; width: 100%; min-width: 0; color: var(--ink); }
+.landscape {
+  background: #e5ebe2 url(/img/lake.svg) center / cover no-repeat;
+  border-radius: 18px;
+  aspect-ratio: 3.6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 7% 4%;
+  color: #1c4041;
+}
+[data-theme="dark"] .landscape { filter: brightness(.78); }
+.landscape .byline {
+  font: 600 13px system-ui;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.landscape h1 {
+  font: bold clamp(38px, 5vw, 64px)/1.35 "Noto Serif CJK SC", "Songti SC", serif;
+  letter-spacing: .12em;
+  margin: 8px 0;
+  color: inherit;
+}
+.landscape p { margin: 0; font-size: 16px; letter-spacing: .05em; }
+.section-heading, .entry {
+  margin: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+}
+.section-heading { padding: 42px 0 18px; }
+.section-heading h2 { margin: 0; font-size: 21px; color: inherit; }
+.section-heading h2::before {
+  content: "";
+  display: inline-block;
+  background: #e87549;
+  width: 9px;
+  height: 9px;
+  margin: 0 12px 3px 0;
+  border-radius: 50%;
+}
+.section-heading a { color: var(--accent); }
+.entry { gap: 32px; padding: 26px 0; }
+.entry time { color: var(--muted); font: 14px ui-monospace, monospace; }
+.entry h3 { flex: 1; margin: 0; font-size: 19px; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; color: inherit; }
+.entry h3 a { color: inherit; }
+.topics { display: flex; flex-wrap: wrap; gap: 0 14px; max-width: 32%; justify-content: end; }
+.topics a { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+#article-container { font-size: 16px; line-height: 1.95; }
+#content-inner :is(#post,#archive,#tag,#category,#page,.card-widget) {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: none;
+}
+#footer { background: transparent; border-top: 1px solid var(--rule); }
+#footer #footer-wrap, #footer #footer-wrap a { color: var(--muted); }
+@media (max-width: 768px) {
+  #page-header.not-top-img, #page-header.not-top-img #nav { height: 64px; }
+  #nav #menus #toggle-menu i::before { content: "☰"; font: 22px system-ui; }
+  .landscape { aspect-ratio: auto; height: 205px; background-image: linear-gradient(90deg, #f3efdebf, #f3efde80 48%, transparent 74%), url(/img/lake.svg); background-position: 62% center; padding-bottom: 42px; border-radius: 12px; }
+  .landscape h1 { font-size: 34px; }
+  .landscape p { font-size: 13px; }
+  .landscape .byline { font-size: 11px; }
+  .entry,.section-heading { margin: 0 1%; }
+  .section-heading { padding: 24px 0 10px; }
+  .entry { padding: 18px 0; flex-wrap: wrap; gap: 5px 16px; }
+  .entry h3 { flex: 0 0 100%; order: -1; font-size: 17px; }
+  .entry time,.topics a { font-size: 12px; }
+  .topics { max-width: 65%; gap: 0 9px; }
+}

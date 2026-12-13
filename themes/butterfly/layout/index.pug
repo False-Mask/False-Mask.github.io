@@ -1,7 +1,22 @@
 extends includes/layout.pug
 
 block content
-  include ./includes/mixins/post-ui.pug
-  #recent-posts.recent-posts
-    +postUI
+  #journal
+    if page.current === 1
+      .landscape
+        .byline= config.author + ' / 个人博客'
+        h1= config.title
+        p Android、系统底层与生活随笔
+    .section-heading
+      h2= page.current === 1 ? '最新文章' : '第 ' + page.current + ' 页'
+      a(href=url_for('/archives/'))= '全部 ' + site.posts.length + ' 篇 →'
+    each post in page.posts.data
+      article.entry
+        time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
+        h3
+          a(href=url_for(post.link || post.path))= post.title || _p('no_title')
+        if post.tags.length
+          .topics
+            each tag in post.tags.data
+              a(href=url_for(tag.path))= '#' + tag.name
     include includes/pagination.pug
